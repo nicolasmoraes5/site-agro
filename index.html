@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroContador - Manejo Rápido</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f4;
+            color: #2e3d30;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #2e7d32;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Grid dos Cards Contadores */
+        .grid-contadores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Estilo do Card */
+        .card-contador {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 6px solid #2e7d32;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-contador.pecuaria {
+            border-top-color: #8d6e63; /* Tom de terra para animais */
+        }
+
+        .card-contador.insumos {
+            border-top-color: #f57c00; /* Tom laranja para insumos */
+        }
+
+        .icone {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .titulo-contador {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .display-numero {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 10px 0;
+            border: 1px dashed #ddd;
+        }
+
+        /* Botões de Ação */
+        .btn-principal {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2);
+        }
+
+        .card-contador.pecuaria .btn-principal { background-color: #8d6e63; box-shadow: 0 4px 6px rgba(141, 110, 99, 0.2); }
+        .card-contador.insumos .btn-principal { background-color: #f57c00; box-shadow: 0 4px 6px rgba(245, 124, 0, 0.2); }
+
+        .btn-principal:active {
+            transform: scale(0.98);
+        }
+
+        /* Botões Menores de Ajuste */
+        .botoes-ajuste {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-secundario {
+            flex: 1;
+            background-color: #eee;
+            color: #555;
+            border: none;
+            padding: 8px;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-secundario:active {
+            background-color: #ddd;
+        }
+
+        /* Botão Zerar Geral */
+        .btn-reset-geral {
+            margin-top: 40px;
+            background: none;
+            border: 1px solid #c62828;
+            color: #c62828;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌱 AgroContador</h1>
+        <p>Toque nos botões para registrar o manejo de hoje</p>
+    </header>
+
+    <div class="grid-contadores">
+        
+        <!-- CARD 1: PRODUÇÃO -->
+        <div class="card-contador">
+            <div>
+                <div class="icone">🌾</div>
+                <div class="titulo-contador">Sacas Colhidas</div>
+                <div class="display-numero" id="qtd-sacas">0</div>
+            </div>
+            <div>
+                <button class="btn-principal" onclick="mudarValor('sacas', 1)">+ 1 Saca</button>
+                <div class="botoes-ajuste">
+                    <button class="btn-secundario" onclick="mudarValor('sacas', -1)">- 1</button>
+                    <button class="btn-secundario" onclick="mudarValor('sacas', 10)">+ 10</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 2: PECUÁRIA -->
+        <div class="card-contador pecuaria">
+            <div>
+                <div class="icone">🐂</div>
+                <div class="titulo-contador">Gado Vacinado</div>
+                <div class="display-numero" id="qtd-gado">0</div>
+            </div>
+            <div>
+                <button class="btn-principal" onclick="mudarValor('gado', 1)">+ 1 Cabeça</button>
+                <div class="botoes-ajuste">
+                    <button class="btn-secundario" onclick="mudarValor('gado', -1)">- 1</button>
+                    <button class="btn-secundario" onclick="mudarValor('gado', 10)">+ 10</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 3: INSUMOS -->
+        <div class="card-contador insumos">
+            <div>
+                <div class="icone">🚜</div>
+                <div class="titulo-contador">Defensivos / Adubo (Litros/KG)</div>
+                <div class="display-numero" id="qtd-insumos">0</div>
+            </div>
+            <div>
+                <button class="btn-principal" onclick="mudarValor('insumos', 1)">+ 1 Unid.</button>
+                <div class="botoes-ajuste">
+                    <button class="btn-secundario" onclick="mudarValor('insumos', -1)">- 1</button>
+                    <button class="btn-secundario" onclick="mudarValor('insumos', 10)">+ 10</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="btn-reset-geral" onclick="zerarTudo()">Zerar Todas as Contagens</button>
+
+    <script>
+        // Função para carregar os dados salvos ao abrir a página
+        function carregarDados() {
+            document.getElementById('qtd-sacas').innerText = localStorage.getItem('agro_sacas') || 0;
+            document.getElementById('qtd-gado').innerText = localStorage.getItem('agro_gado') || 0;
+            document.getElementById('qtd-insumos').innerText = localStorage.getItem('agro_insumos') || 0;
+        }
+
+        // Função para alterar e salvar os valores
+        function mudarValor(tipo, quantidade) {
+            let elemento = document.getElementById('qtd-' + tipo);
+            let valorAtual = parseInt(elemento.innerText);
+            let novoValor = valorAtual + quantidade;
+
+            // Impede que a contagem seja menor que zero
+            if (novoValor < 0) novoValor = 0;
+
+            elemento.innerText = novoValor;
+            localStorage.setItem('agro_' + tipo, novoValor); // Salva no celular do usuário
+        }
+
+        // Função para limpar o estoque
+        function zerarTudo() {
+            if (confirm("Tem certeza que deseja zerar todas as contagens do dia?")) {
+                localStorage.clear();
+                carregarDados();
+            }
+        }
+
+        // Inicializa o app
+        carregarDados();
+    </script>
+</body>
+</html>
