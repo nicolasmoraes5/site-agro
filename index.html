@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroContador - Manejo Rápido</title>
+    <title>AgroContador - Gerenciador Rápido</title>
     <style>
         * {
             margin: 0;
@@ -152,7 +152,7 @@
 
     <header>
         <h1>🌱 AgroContador</h1>
-        <p>Toque nos botões para registrar o manejo de hoje</p>
+        <p>Toque nos botões para registrar</p>
     </header>
 
     <div class="grid-contadores">
@@ -161,14 +161,14 @@
         <div class="card-contador">
             <div>
                 <div class="icone">🌾</div>
-                <div class="titulo-contador">Sacas Colhidas</div>
-                <div class="display-numero" id="qtd-sacas">0</div>
+                <div class="titulo-contador">Sacos Colhidas</div>
+                <div class="display-numero" id="qtd-sacos">0</div>
             </div>
             <div>
-                <button class="btn-principal" onclick="mudarValor('sacas', 1)">+ 1 Saca</button>
+                <button class="btn-principal" onclick="mudarValor('sacos', 1)">+ 1 Saca</button>
                 <div class="botoes-ajuste">
-                    <button class="btn-secundario" onclick="mudarValor('sacas', -1)">- 1</button>
-                    <button class="btn-secundario" onclick="mudarValor('sacas', 10)">+ 10</button>
+                    <button class="btn-secundario" onclick="mudarValor('sacos', -1)">- 1</button>
+                    <button class="btn-secundario" onclick="mudarValor('sacos', 10)">+ 10</button>
                 </div>
             </div>
         </div>
@@ -193,7 +193,7 @@
         <div class="card-contador insumos">
             <div>
                 <div class="icone">🚜</div>
-                <div class="titulo-contador">Defensivos / Adubo (Litros/KG)</div>
+                <div class="titulo-contador">Remédios / Adubo (Litros/KG)</div>
                 <div class="display-numero" id="qtd-insumos">0</div>
             </div>
             <div>
